@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Site Q/R 🤖</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #0f172a;
+            color: white;
+            text-align: center;
+            padding-top: 50px;
+        }
+
+        .box {
+            width: 350px;
+            margin: auto;
+            background: #1e293b;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 0 15px cyan;
+        }
+
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 10px 0;
+        }
+
+        button {
+            padding: 10px;
+            width: 100%;
+            background: cyan;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        #reponse {
+            margin-top: 15px;
+            color: #38bdf8;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>🤖 Pose ta question</h1>
+
+<div class="box">
+
+    <input type="text" id="question" placeholder="Écris ta question...">
+
+    <button onclick="repondre()">Envoyer</button>
+
+    <p id="reponse"></p>
+
+</div>
+
+<script>
+function repondre(){
+    let q = document.getElementById("question").value.toLowerCase();
+    let r = "";
+
+    if(q.includes("bonjour")){
+        r = "Salut 👋 comment ça va ?";
+    }
+    else if(q.includes("qui es tu")){
+        r = "Je suis un petit bot créé par toi 🤖";
+    }
+    else if(q.includes("anime")){
+        r = "J’adore Naruto, One Piece et Attack on Titan 🔥";
+    }
+    else if(q.includes("blague")){
+        r = "Pourquoi les plongeurs plongent-ils toujours en arrière ? Parce que sinon ils tombent dans le bateau 😂";
+    }
+    else if(q.includes("nom")){
+        r = "Je n’ai pas de nom, mais tu peux m’en donner un 😎";
+    }
+    else {
+        r = "Je ne comprends pas encore cette question 🤔";
+    }
+
+    document.getElementById("reponse").innerText = r;
+}
+</script>
+
+</body>
+</html>
